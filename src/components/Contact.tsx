@@ -18,7 +18,7 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Mohammad pura road, Madina Hotel, Bharuch, 392001, Gujarat, India',
+    value: 'Bharuch, Gujarat, India',
     href: null,
   },
 ];
@@ -29,15 +29,22 @@ export default function Contact() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.subject || !form.message) return;
+    const values = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      subject: form.subject.trim(),
+      message: form.message.trim(),
+    };
+
+    if (Object.values(values).some((value) => !value)) return;
 
     setStatus('sending');
-    const { error } = await supabase.from('contact_messages').insert({
-      name: form.name,
-      email: form.email,
-      subject: form.subject,
-      message: form.message,
-    });
+    if (!supabase) {
+      setStatus('error');
+      return;
+    }
+
+    const { error } = await supabase.from('contact_messages').insert(values);
 
     if (error) {
       setStatus('error');
@@ -97,10 +104,14 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="text-gold-200 text-xs font-medium tracking-wider uppercase mb-2 block">
+                  <label
+                    htmlFor="contact-name"
+                    className="text-gold-200 text-xs font-medium tracking-wider uppercase mb-2 block"
+                  >
                     Name
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -110,10 +121,14 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label className="text-gold-200 text-xs font-medium tracking-wider uppercase mb-2 block">
+                  <label
+                    htmlFor="contact-email"
+                    className="text-gold-200 text-xs font-medium tracking-wider uppercase mb-2 block"
+                  >
                     Email
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -124,10 +139,14 @@ export default function Contact() {
                 </div>
               </div>
               <div>
-                <label className="text-gold-200 text-xs font-medium tracking-wider uppercase mb-2 block">
+                <label
+                  htmlFor="contact-subject"
+                  className="text-gold-200 text-xs font-medium tracking-wider uppercase mb-2 block"
+                >
                   Subject
                 </label>
                 <input
+                  id="contact-subject"
                   type="text"
                   value={form.subject}
                   onChange={(e) => setForm({ ...form, subject: e.target.value })}
@@ -137,10 +156,14 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label className="text-gold-200 text-xs font-medium tracking-wider uppercase mb-2 block">
+                <label
+                  htmlFor="contact-message"
+                  className="text-gold-200 text-xs font-medium tracking-wider uppercase mb-2 block"
+                >
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   rows={5}
@@ -169,13 +192,13 @@ export default function Contact() {
               </button>
 
               {status === 'success' && (
-                <div className="flex items-center gap-2 text-green-400 text-sm">
+                <div role="status" aria-live="polite" className="flex items-center gap-2 text-green-400 text-sm">
                   <CheckCircle2 size={16} />
                   Message sent successfully! I'll get back to you soon.
                 </div>
               )}
               {status === 'error' && (
-                <div className="flex items-center gap-2 text-red-400 text-sm">
+                <div role="alert" className="flex items-center gap-2 text-red-400 text-sm">
                   <AlertCircle size={16} />
                   Something went wrong. Please try again or email me directly.
                 </div>

@@ -11,9 +11,9 @@ A modern, ultra-luxurious single-page developer portfolio website built with **R
 | Layer        | Technology                     |
 |--------------|--------------------------------|
 | Frontend     | React 18, TypeScript           |
-| Build Tool   | Vite 5                         |
+| Build Tool   | Vite 6                         |
 | Styling      | Tailwind CSS 3, PostCSS        |
-| Animations   | Framer Motion, CSS Keyframes  |
+| Animations   | CSS Keyframes                 |
 | Icons        | Lucide React                   |
 | Backend/DB   | Supabase (PostgreSQL + RLS)    |
 
@@ -23,10 +23,6 @@ A modern, ultra-luxurious single-page developer portfolio website built with **R
 
 ```
 project/
-├── public/
-│   └── images/
-│       ├── masu.png                  # Original portrait
-│       └── masu_transparent.png      # Portrait with transparent background
 ├── src/
 │   ├── components/
 │   │   ├── About.tsx                 # About section with 3D portrait frame
@@ -38,7 +34,8 @@ project/
 │   │   ├── ParticleBackground.tsx   # Canvas particle network
 │   │   ├── Projects.tsx             # Project showcase cards
 │   │   ├── Skills.tsx               # Skills with progress bars
-│   │   └── TiltCard.tsx             # Reusable 3D tilt card
+│   │   ├── TiltCard.tsx             # Reusable 3D tilt card
+│   │   └── masu.png                 # Profile portrait
 │   ├── lib/
 │   │   └── supabase.ts              # Supabase client singleton
 │   ├── App.tsx                      # Main app component
@@ -48,7 +45,7 @@ project/
 ├── supabase/
 │   └── migrations/
 │       └── 20260904145111_create_contact_messages.sql
-├── .env                              # Supabase credentials
+├── .env.example                      # Supabase environment template
 ├── index.html
 ├── package.json
 ├── tailwind.config.js
@@ -92,18 +89,20 @@ cd MasudurRahman-Portfolio
 npm install
 ```
 
-This will install all required packages (React, Vite, Tailwind, Framer Motion, Lucide, Supabase, etc.).
+This will install all required packages (React, Vite, Tailwind, Lucide, Supabase, etc.).
+
+On Windows, if dependencies were previously installed on Linux/WSL, remove `node_modules` and run `npm ci --include=optional` so the Windows Rollup binary is installed.
 
 ### Step 3: Environment variables
 
-The `.env` file is already included in the zip with Supabase credentials pre-configured:
+Create a local `.env` file from `.env.example` and add your Supabase credentials:
 
 ```
-VITE_SUPABASE_URL=https://hphqidpeodtwrnnyigyp.supabase.co
-VITE_SUPABASE_ANON_KEY=<anon-key-here>
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-No changes needed — the contact form will work out of the box.
+The contact form requires these values at runtime. The real `.env` file is ignored by Git.
 
 ### Step 4: Start the development server
 
@@ -199,7 +198,7 @@ This project can be deployed to any static hosting platform:
 2. Go to https://pages.cloudflare.com
 3. Build command: `npm run build`
 4. Build output directory: `dist`
-5. Deploywinget install --id Git.Git -e
+5. Deploy
 
 ---
 
@@ -210,7 +209,7 @@ This project can be deployed to any static hosting platform:
 | `npm install` fails              | Delete `package-lock.json`, run `npm install` again |
 | Port 5173 already in use         | Vite will auto-pick the next available port         |
 | Contact form not submitting      | Check internet connection & Supabase credentials    |
-| Image not showing                | Ensure `public/images/` folder has both PNGs        |
+| Image not showing                | Confirm `src/components/masu.png` exists and rebuild |
 | Build fails with TS errors       | Run `npm run typecheck` to see detailed errors      |
 
 ---

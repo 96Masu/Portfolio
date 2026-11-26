@@ -61,13 +61,18 @@ export default function Navbar() {
           className="md:hidden text-gold-300"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
       {menuOpen && (
-        <div className="md:hidden bg-ink-800/95 backdrop-blur-xl border-t border-gold-300/10">
+        <div
+          id="mobile-navigation"
+          className="md:hidden bg-ink-800/95 backdrop-blur-xl border-t border-gold-300/10"
+        >
           <div className="flex flex-col gap-4 px-6 py-6">
             {navLinks.map((link) => (
               <a

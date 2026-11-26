@@ -1,4 +1,5 @@
 import { MapPin, Languages, GraduationCap } from 'lucide-react';
+import profileImage from './masu.png';
 
 const stats = [
   {
@@ -41,8 +42,10 @@ export default function About() {
               <div className="absolute inset-0 rounded-[2rem] border border-rose-gold/30 rotate-[6deg] scale-[0.96] transition-transform duration-700 group-hover:rotate-[10deg] group-hover:scale-100" />
               <div className="relative h-full w-full rounded-[2rem] overflow-hidden border border-gold-200/50 bg-ink-700 shadow-[0_25px_80px_rgba(0,0,0,0.7),0_0_45px_rgba(212,175,55,0.25)] transition-all duration-700 group-hover:-translate-y-3 group-hover:[transform:rotateY(-7deg)_rotateX(3deg)]">
                 <img
-                  src="/images/masu_transparent.png"
-                  alt="Shaikh Masudur Rahman ✔️"
+                  src={profileImage}
+                  alt="Shaikh Masudur Rahman"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-tr from-black/35 via-transparent to-transparent pointer-events-none" />
