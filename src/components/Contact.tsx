@@ -40,6 +40,7 @@ export default function Contact() {
 
     setStatus('sending');
     if (!supabase) {
+      console.error('Supabase client is not configured. Check .env variables.');
       setStatus('error');
       return;
     }
@@ -47,6 +48,7 @@ export default function Contact() {
     const { error } = await supabase.from('contact_messages').insert(values);
 
     if (error) {
+      console.error('Supabase error:', error);
       setStatus('error');
     } else {
       setStatus('success');
