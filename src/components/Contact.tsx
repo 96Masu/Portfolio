@@ -6,14 +6,14 @@ const contactInfo = [
   {
     icon: Phone,
     label: 'Phone',
-    value: '+91-9023427054',
-    href: 'tel:+919023427054',
+    value: '+91-90XXXX7054',
+    href: 'tel:+9190XXXX7054',
   },
   {
     icon: Mail,
     label: 'Email',
-    value: 'masudur82729@gmail.com',
-    href: 'mailto:masudur82729@gmail.com',
+    value: 'm.s.shaikh7054@gmail.com',
+    href: 'mailto:m.s.shaikh7054@gmail.com',
   },
   {
     icon: MapPin,
