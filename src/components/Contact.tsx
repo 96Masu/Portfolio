@@ -45,7 +45,25 @@ export default function Contact() {
       return;
     }
 
+    // 1. Supabase me save
     const { error } = await supabase.from('contact_messages').insert(values);
+
+    // 2. Gmail par mail bhejo (fail ho to bhi form fail nahi hoga)
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          name: values.name,
+          email: values.email,
+          subject: `Portfolio: ${values.subject}`,
+          message: values.message,
+        }),
+      });
+    } catch (err) {
+      console.error('Mail error:', err);
+    }
 
     if (error) {
       console.error('Supabase error:', error);
